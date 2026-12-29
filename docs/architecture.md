@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Render each capability through React routes with the shared `/api` client and accessible loading, empty, and error states.
+- Logic tier decision: Keep Express routes thin and validate, compute, and return contract-shaped responses in dedicated service functions.
+- Data tier decision: Enforce required fields and references with Mongoose schemas, and seed stable representative records without deleting unrelated data.
+- Activity tracking approach: Validate both ObjectIds and existing records, then create activities with server-computed points and an occurred date.
+- Team management approach: Require a name and mascot, default members to an empty array, and keep team membership synchronized with the user team reference.
+- Leaderboard approach: Aggregate activity points by team, sort totals descending, and assign a 1-based rank to each team.
+- Workout suggestions approach: Match workouts to the user's fitness goal or recent activity type, include a clear reason, and return a 4xx for an unknown email.
 
 ## Test plan
 
@@ -47,3 +47,8 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+Failure of the data-tier command means a Mongoose schema or seed contract is missing or incorrect.
+Failure of the API command means a route or service does not satisfy the activity, team, leaderboard, or workout API contract.
+Failure of the frontend command means a React route does not render contract data or accessible loading, empty, and error states correctly.
+Failure of the backend build command means the Express or Mongoose implementation has a TypeScript error.
+Failure of the frontend build command means the React application has a TypeScript error or cannot produce a Vite build.
